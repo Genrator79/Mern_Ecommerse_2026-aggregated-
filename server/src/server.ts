@@ -68,11 +68,12 @@ async function mainEntryFunction() {
   app.use(notFound);
   app.use(errorHandler);
 
-  const port = Number(process.env.PORT || 5000);
-  const host = process.env.HOST || "127.0.0.1";
+  const host = process.env.HOST || "0.0.0.0";
 
-  app.listen(port, host, () => {
-    console.log(`Server is now listening on ${host}:${port}`);
+  const PORT = Number(process.env.PORT) || 10000;
+
+  app.listen(PORT, host, () => {
+      console.log(`Server is now listening on ${host}:${PORT}`);
   });
 }
 
